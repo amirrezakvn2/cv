@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amir Reza Kayvan — English–Persian Translator, Transcriber & AI Data Annotator</title>
+  <meta name="description" content="Amir Reza Kayvan — freelance English–Persian translator since 2018, Persian audio transcription, audio labeling and AI data annotation.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff; --text: #16181c; --muted: #646a73; --line: #e5e7eb; --accent: #1f4e8c; --soft: #f5f6f8;
+      --display: "Inter Tight", "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0f1113; --text: #e8e9eb; --muted: #9aa0a8; --line: #24272b; --accent: #8fb4ea; --soft: #16191c; }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15.5px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: clamp(40px, 7vw, 88px) clamp(20px, 5vw, 48px) 64px; }
+
+    header { padding-bottom: 36px; border-bottom: 1px solid var(--line); margin-bottom: 44px; display: flex; align-items: center; gap: clamp(20px, 4vw, 36px); }
+    .avatar { width: clamp(88px, 14vw, 120px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid var(--line); }
+    h1 { font-family: var(--display); font-weight: 600; font-size: clamp(36px, 6vw, 56px); line-height: 1; letter-spacing: -.03em; }
+    .role { color: var(--muted); font-size: clamp(16px, 2vw, 19px); margin-top: 12px; }
+    .contact { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 22px; font-size: 14.5px; }
+    .contact span { color: var(--muted); }
+
+    .grid { display: grid; gap: 48px; }
+    @media (min-width: 860px) { .grid { grid-template-columns: 260px 1fr; gap: 64px; } }
+    /* Phone: one column, every section at the same level, in reading order */
+    @media (max-width: 859px) {
+      .grid { display: flex; flex-direction: column; gap: 0; }
+      aside, main { display: contents; }
+      .grid section { margin-top: 44px !important; }
+      .grid section:first-child { margin-top: 0; }
+      .s-profile { order: 1; margin-top: 0 !important; } .s-languages { order: 2; } .s-education { order: 3; } .s-experience { order: 4; }
+      .s-projects { order: 5; } .s-software { order: 6; } .s-interests { order: 7; } .s-courses { order: 8; }
+      aside h2 { font-size: 22px; letter-spacing: -.01em; text-transform: none; color: var(--text); border-top: 2px solid var(--text); padding-top: 14px; margin-bottom: 22px; }
+    }
+    @media (max-width: 560px) { header { flex-direction: column; align-items: flex-start; } }
+
+    h2 { font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+    section + section { margin-top: 40px; }
+    main section + section { margin-top: 64px; }
+    main h2 { font-size: 22px; letter-spacing: -.01em; text-transform: none; color: var(--text); border-top: 2px solid var(--text); padding-top: 14px; margin-bottom: 26px; display: flex; justify-content: space-between; align-items: baseline; }
+    main h2 small { font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .12em; color: var(--muted); }
+    aside p { color: var(--text); }
+    .list { list-style: none; }
+    .list li { padding: 7px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; }
+    .list li span:last-child { color: var(--muted); text-align: right; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tags span { background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13.5px; }
+    .course { margin-bottom: 14px; }
+    .course b { font-weight: 500; display: block; }
+    .course span { color: var(--muted); font-size: 14px; }
+
+    .entry { padding-bottom: 26px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
+    .entry:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+    .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+    .entry h3 { font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.3; letter-spacing: -.01em; }
+    .date { color: var(--muted); font-size: 14px; white-space: nowrap; }
+    .sub { color: var(--muted); margin-top: 2px; }
+    .badge { display: inline-block; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); border: 1px solid currentColor; border-radius: 4px; padding: 1px 7px; margin-left: 8px; vertical-align: 2px; }
+    .entry ul { margin: 10px 0 0 18px; }
+    .entry li { margin: 4px 0; font-size: 14.5px; font-weight: 300; }
+    aside section > p, .entry li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .print-btn { background: none; border: 1px solid var(--line); color: var(--text); font: inherit; font-size: 13px; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+
+    .fade { opacity: 0; transform: translateY(14px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+    .fade.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .fade { opacity: 1; transform: none; transition: none; } }
+
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #555; --line: #ddd; --accent: #000; --soft: #fff; }
+      body { font-size: 10.5pt; }
+      .wrap { padding: 0; max-width: none; }
+      .grid { grid-template-columns: 190px 1fr; gap: 28px; }
+      .fade { opacity: 1 !important; transform: none !important; }
+      .print-btn, footer { display: none; }
+      .entry { break-inside: avoid; }
+      main section + section { margin-top: 28px; }
+      .avatar { width: 80px; }
+      a { color: #000; }
+    }
+  </style>
+
+  <style>
+    @media (max-width: 859px) {
+      .s-profile { order: 1; } .s-languages { order: 2; } .s-ai { order: 3; } .s-translation { order: 4; }
+      .s-tprojects { order: 5; } .s-education { order: 6; } .s-skills { order: 7; } .s-tools { order: 8; }
+    }
+    .sample { display: inline-block; margin-top: 6px; font-size: 13.5px; font-weight: 500; }
+    .sample::after { content: " ↗"; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="fade">
+      <img class="avatar" src="photo.jpg" alt="Amir Reza Kayvan" width="120" height="120">
+      <div>
+      <h1>Amir Reza Kayvan</h1>
+      <p class="role">English–Persian Translator, Transcriber &amp; AI Data Annotator</p>
+      <div class="contact">
+        <a href="mailto:amirreza.kayvan@mail.polimi.it">amirreza.kayvan@mail.polimi.it</a>
+        <a href="https://www.linkedin.com/in/amirreza-kayvan" target="_blank" rel="noopener">LinkedIn</a>
+        <span>Milan, Italy</span>
+      </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <aside>
+        <section class="fade s-profile">
+          <h2>Profile</h2>
+          <p>Freelance English–Persian translator since 2018, with hands-on experience in Persian audio transcription, audio labeling and factual data annotation for AI projects. Native Persian speaker with C1 English, used to working to detailed guidelines and style guides. My engineering background supports technical translation and careful fact-checking.</p>
+        </section>
+
+        <section class="fade s-languages">
+          <h2>Languages</h2>
+          <ul class="list">
+            <li><span>Persian</span><span>Native</span></li>
+            <li><span>English</span><span>C1 (IELTS 7.5)</span></li>
+            <li><span>Italian</span><span>B2</span></li>
+            <li><span>French</span><span>A2</span></li>
+          </ul>
+        </section>
+
+        <section class="fade s-skills">
+          <h2>Skills</h2>
+          <div class="tags">
+            <span>Audio transcription</span><span>Audio labeling</span><span>Data annotation</span><span>Fact-checking</span><span>Subtitling</span><span>Technical translation</span>
+          </div>
+        </section>
+
+        <section class="fade s-tools">
+          <h2>Tools</h2>
+          <div class="tags">
+            <span>MemoQ</span><span>SDL Trados</span><span>Subtitle Edit</span><span>Microsoft Office</span><span>Google Workspace</span>
+          </div>
+        </section>
+      </aside>
+
+      <main>
+        <section class="fade s-ai">
+          <h2>AI Data &amp; Transcription</h2>
+          <div class="entry">
+            <div class="entry-head"><h3>Persian Transcription Project – Large Programs</h3><span class="date">Apr 2024 – Oct 2025</span></div>
+            <p class="sub">Freelance · Upwork</p>
+            <ul><li>Transcribed 100+ Persian audio files (10+ hours of audio) on a wide range of topics.</li><li>Labeled audio according to the project guidelines.</li><li>Worked with Google Workspace tools for transcription and delivery.</li></ul>
+            
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h3>Cross-Regional Factual Data Annotation Project</h3><span class="date">Jan 2025</span></div>
+            <p class="sub">Freelance</p>
+            <ul><li>Annotated sentence accuracy across diverse domains such as literature and sports.</li><li>Verified factual data spanning seven countries to support cross-regional reasoning models.</li></ul>
+            
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h3>Subtitles for a Series of Specialized Videos</h3><span class="date">Sep 2018 – Oct 2021</span></div>
+            <p class="sub">Freelance</p>
+            <ul><li>Created subtitles for videos on topics such as medicine, politics and skincare.</li><li>Worked with Subtitle Edit.</li></ul>
+            
+          </div>
+        </section>
+
+        <section class="fade s-translation">
+          <h2>Translation Experience</h2>
+          <div class="entry">
+            <div class="entry-head"><h3>Freelance Translator – Translation Office 861</h3><span class="date">Oct 2023 – Jan 2025</span></div>
+            <p class="sub">Pashazadeh Translation Office, Tehran, Iran · Remote</p>
+            <ul><li>Translated official documents, including birth certificates and academic transcripts.</li></ul>
+            
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h3>Freelance Translator – Translation Office 290</h3><span class="date">Oct 2020 – Oct 2023</span></div>
+            <p class="sub">Khazaee Translation Office, Mashhad, Iran · Remote</p>
+            <ul><li>Translated specialized texts from English into Persian and from Persian into English.</li><li>Translated official documents, including birth certificates and academic transcripts.</li></ul>
+            
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h3>Freelance Translator</h3><span class="date">2018 – Present</span></div>
+            
+            <ul><li>Translated texts from English into Persian and from Persian into English, including engineering-related material.</li><li>Used CAT tools such as SDL Trados and MemoQ.</li></ul>
+            
+          </div>
+        </section>
+
+        <section class="fade s-tprojects">
+          <h2>Translation Projects</h2>
+          <div class="entry">
+            <div class="entry-head"><h3>Back Translation of Several Parts of the Bible</h3><span class="date">Feb 2021 – Feb 2025</span></div>
+            <p class="sub">Freelance</p>
+            <ul><li>Translated more than 20,000 words between Persian and English.</li><li>Developed strong attention to context and coherence.</li></ul>
+            <a class="sample" href="https://drive.google.com/file/d/1sX_aUUYF-EiHtX73kABFmPx0nsUOfn91/view?usp=sharing" target="_blank" rel="noopener">Translation sample</a>
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h3>Insurance Policy Translation Project</h3><span class="date">Oct 2023 – Jan 2024</span></div>
+            <p class="sub">Freelance</p>
+            <ul><li>Built familiarity with insurance terminology.</li><li>Used SDL Trados for large parts of the project.</li></ul>
+            <a class="sample" href="https://drive.google.com/file/d/1z30UhBfWEKGf0wMPxElZoXbKcWYQHAJN/view?usp=sharing" target="_blank" rel="noopener">Translation sample</a>
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h3>Translation of a Paper on the Prevalence of Viral Hepatitis</h3><span class="date">Oct 2021</span></div>
+            <p class="sub">Freelance</p>
+            <ul><li>Built familiarity with epidemiology and related medical terminology.</li></ul>
+            <a class="sample" href="https://drive.google.com/file/d/1dVEoZjcEF_4RC04KnfLpURMQB5hAY0wM/view?usp=sharing" target="_blank" rel="noopener">Translation sample</a>
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h3>Translation of a Paper on Digital Currency</h3><span class="date">Jul 2021</span></div>
+            <p class="sub">Freelance</p>
+            <ul><li>Translated about 5,500 words and built familiarity with the field's terminology.</li></ul>
+            <a class="sample" href="https://drive.google.com/file/d/1JU378Zczk-Hcncf5w7jbqFQyUfy3FSlP/view?usp=sharing" target="_blank" rel="noopener">Translation sample</a>
+          </div>
+        </section>
+
+        <section class="fade s-education">
+          <h2>Education</h2>
+          <div class="entry">
+            <div class="entry-head"><h3>MSc Energy Engineering</h3><span class="date">Feb 2024 – Present</span></div>
+            <p class="sub">Politecnico di Milano · Milan, Italy</p>
+            
+            
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h3>BSc Mechanical Engineering</h3><span class="date">Sep 2018 – Apr 2023</span></div>
+            <p class="sub">Amirkabir University of Technology · Tehran, Iran</p>
+            
+            
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <span>Last updated December 2026</span>
+      <button class="print-btn" onclick="window.print()">Print / save as PDF</button>
+    </footer>
+  </div>
+
+  <script>
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.06 });
+    document.querySelectorAll(".fade").forEach((el) => io.observe(el));
+    addEventListener("beforeprint", () => document.querySelectorAll(".fade").forEach((el) => el.classList.add("in")));
+  </script>
+</body>
+</html>
